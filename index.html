@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Samtycket – relationer, gränser och nätet</title>
+  <meta name="description" content="Samtycke, gränser och relationer för åk 7–9: är det ett ja, läs signalerna, omtanke eller kontroll, nakenbilder och lagen, och var du får hjälp.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#41356b">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script></head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: the stations -->
+    <section class="screen" id="home">
+      <h1>Samtycket</h1>
+      <p class="lead">Relationer, gränser och nätet. Om att fråga, lyssna och bestämma själv – och vad lagen säger.</p>
+      <div class="stations">
+        <button class="station" data-go="ja" type="button"><span class="glyph" aria-hidden="true">?</span><b>Är det ett ja?</b><small>chatt, fest, relation – vad gäller?</small><i id="star-ja"></i></button>
+        <button class="station" data-go="fraga" type="button"><span class="glyph" aria-hidden="true">‖</span><b>Läs signalerna</b><small>hitta stunden att stanna och fråga</small><i id="star-fraga"></i></button>
+        <button class="station" data-go="koll" type="button"><span class="glyph" aria-hidden="true">♥</span><b>Omtanke eller kontroll?</b><small>dra mätaren för varje meddelande</small><i id="star-koll"></i></button>
+        <button class="station" data-go="bild" type="button"><span class="glyph" aria-hidden="true">§</span><b>Bilden och lagen</b><small>hur långt sprids en bild – och vad gäller?</small><i id="star-bild"></i></button>
+        <button class="station" data-go="plan" type="button"><span class="glyph" aria-hidden="true">✚</span><b>Gör en plan</b><small>vad hjälper – och vad gör det värre?</small><i id="star-plan"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="glyph" aria-hidden="true">✓</span><b>Slutquiz</b><small>åtta blandade frågor</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="row">
+        <button class="secondary" data-go="fakta" type="button">Fakta och hjälp</button>
+        <button class="ghost" data-go="teacher" type="button">För läraren</button>
+      </div>
+      <p class="helpline">Vill du prata med någon? <b>Bris 116 111</b> (för dig under 18) eller <a href="https://www.umo.se" target="_blank" rel="noopener">umo.se</a>.</p>
+      <p class="fine">Alla personer i appen är påhittade. Gratis, utan konto och utan reklam. Du skriver inget om dig själv, och ingenting lämnar enheten.</p>
+    </section>
+
+    <!-- Facts and help -->
+    <section class="screen" id="fakta" hidden>
+      <h2>Fakta och hjälp</h2>
+      <div class="cards">
+        <div class="card"><h3>Samtycke i lagen</h3><ul class="plain">
+          <li>Sedan 2018 bygger sexualbrottslagen på <b>frivillighet</b>. Den som har sex med någon som inte deltar frivilligt kan dömas för brott – också om ingen sa nej och inget våld användes.</li>
+          <li>Frivillighet ska <b>visas</b> – med ord, handling eller på annat sätt. Tystnad eller att någon inte gör motstånd är inget ja.</li>
+          <li>Det är aldrig frivilligt om det beror på våld eller hot, eller om någon utnyttjar att personen sover, är berusad eller drogpåverkad, är mycket rädd eller beroende av hen.</li>
+          <li>Ett ja gäller just det, just då – och kan tas tillbaka när som helst.</li>
+        </ul></div>
+        <div class="card"><h3>Åldrar</h3><ul class="plain">
+          <li>Den <b>sexuella myndighetsåldern är 15 år</b>. Sexuella handlingar med någon under 15 är brott, även om den yngre säger ja. Lagen har ett undantag när två är nästan jämnåriga och det uppenbart inte är ett övergrepp.</li>
+          <li>Det är brott när någon kontaktar ett barn under 15 år i sexuellt syfte, till exempel för att få bilder eller träffas (ofta kallat grooming).</li>
+          <li>Från 15 år kan man dömas för brott. Den som är yngre kan inte dömas, men det kan ändå utredas.</li>
+        </ul></div>
+        <div class="card"><h3>Bilder och nätet</h3><ul class="plain">
+          <li>En sexuell bild på någon <b>under 18 år</b> räknas som en bild på ett barn i lagen. Att sprida den eller visa den för andra är brott (barnpornografibrott) – också när den som gör det är i samma ålder.</li>
+          <li>Att sprida en intim bild på någon utan lov, så att det kan skada hen allvarligt, kan vara <b>olaga integritetsintrång</b> – oavsett ålder.</li>
+          <li>Att i smyg fotografera någon på toaletten, i ett omklädningsrum eller hemma är <b>kränkande fotografering</b>.</li>
+          <li>Att hota med att sprida någons bilder för att få något är brott.</li>
+          <li>Skulden ligger hos den som sprider eller hotar – aldrig hos den som syns på bilden.</li>
+        </ul></div>
+        <div class="card help"><h3>Här får du hjälp</h3><ul class="plain">
+          <li><b>112</b> – när någon är i fara just nu.</li>
+          <li><b>Polisen 114 14</b> eller <a href="https://polisen.se" target="_blank" rel="noopener">polisen.se</a> – anmäla brott som inte är akuta. Vem som helst kan anmäla.</li>
+          <li><b>Bris 116 111</b> – för dig under 18. Ring eller chatta på <a href="https://www.bris.se" target="_blank" rel="noopener">bris.se</a>. Du kan vara anonym.</li>
+          <li><b>UMO</b> – <a href="https://www.umo.se" target="_blank" rel="noopener">umo.se</a>: kropp, sex och relationer för dig mellan 13 och 25. Där hittar du också en ungdomsmottagning nära dig.</li>
+          <li><b>1177</b> – sjukvårdsrådgivning dygnet runt.</li>
+          <li><b>Skolkuratorn eller skolsköterskan</b> – finns på din skola.</li>
+        </ul></div>
+      </div>
+      <p class="fine">Fakta om lagen är förenklade. Läs mer på umo.se och polisen.se.</p>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="teacher" hidden>
+      <h2>För läraren</h2>
+      <div class="card">
+        <h3>Det här tränar appen (Lgr22, åk 7–9)</h3>
+        <ul class="plain">
+          <li><b>BI.7-9.2.4</b> Människans reproduktion, sexualitet och identitet samt frågor om relationer, kärlek, ansvar, samtycke och ömsesidighet. Sexuellt överförbara sjukdomar och preventivmedel.</li>
+          <li><b>SH.7-9.4.4</b> Rättssystemet i Sverige och principer för rättssäkerhet. Möjliga orsaker till och konsekvenser av olika typer av kriminalitet, till exempel korruption, våldsbrott, sexualbrott och hedersrelaterat våld och förtryck. Kriminalvårdens uppgifter.</li>
+          <li><b>SH.7-9.4.3</b> Friheter, rättigheter och skyldigheter i demokratiska samhällen. Dilemman som hänger samman med demokratiska rättigheter och skyldigheter, till exempel gränsen mellan yttrandefrihet och kränkningar i sociala medier.</li>
+          <li><b>RE.7-9.3.3</b> Samtal om och reflektion över livsfrågor utifrån elevernas egna tankar samt utifrån tolkningar inom religioner och andra livsåskådningar. Sådana frågor kan till exempel handla om identitet, kärlek, sexualitet och meningen med livet.</li>
+        </ul>
+        <p class="small">Appen tar upp samtycke, relationer och lagen – inte reproduktion, sexuellt överförbara sjukdomar eller preventivmedel.</p>
+      </div>
+      <div class="card">
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol class="plain">
+          <li>Börja med "Är det ett ja?" på tavlan: låt klassen rösta på varje scen innan svaret visas, och prata om de osäkra (15 min).</li>
+          <li>I par: "Läs signalerna" och "Omtanke eller kontroll?". Varje par väljer ett meddelande och skriver ett bättre svar.</li>
+          <li>Avsluta med "Bilden och lagen" och "Gör en plan", och gå igenom "Fakta och hjälp" så att alla vet var hjälpen finns.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Att tänka på</h3>
+        <ul class="plain">
+          <li>Ingen ska behöva berätta om egna erfarenheter. Prata om personerna i appen – de är påhittade.</li>
+          <li>Ämnet kan beröra. Säg i början var man kan få stöd (kurator, skolsköterska, Bris 116 111, umo.se) och att man får gå ut.</li>
+          <li>Personerna har namn som passar alla kön, och par av olika och samma kön. Inga scener är explicita.</li>
+          <li>Lagtexterna är förenklade och kontrollerade mot svensk lag (brottsbalken). Där det beror på omständigheterna står "kan vara".</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Frågor att diskutera</h3>
+        <ol class="plain" id="teacher-talk"></ol>
+      </div>
+      <div class="card">
+        <h3>Om appen</h3>
+        <p>Varje station börjar med regeln på en rad och ett genomgånget exempel. Sedan kommer en kort omgång på 4–8 uppgifter som dras slumpvis ur en större bank. "Ledtråd" visar hur man kan tänka. Ett fel ger en förklaring av just det misstaget, och uppgiften kommer tillbaka senare i omgången. En station är klar vid 80 % rätt på första försöket. Inget sparas utanför enheten.</p>
+      </div>
+    </section>
+
+    <!-- Station 1: sort the scene (app.js builds the card and the boxes) -->
+    <section class="screen sorter" id="ja" hidden>
+      <h2>Är det ett ja? <span class="count" id="ja-count"></span></h2>
+      <p class="task">Läs scenen. Dra kortet till rätt låda – eller tryck på lådan.</p>
+    </section>
+
+    <!-- Station 2: tap the moment to stop, then choose what to say -->
+    <section class="screen" id="fraga" hidden>
+      <h2>Läs signalerna <span class="count" id="fraga-count"></span></h2>
+      <div class="intro" id="fraga-intro" hidden></div>
+      <div class="play" id="fraga-play">
+        <ol class="pips" id="fraga-pips" aria-hidden="true"></ol>
+        <p class="task" id="fraga-task"></p>
+        <div class="thread" id="fraga-thread"></div>
+        <div class="acts" id="fraga-acts"><button class="ghost" id="fraga-ok" type="button">✔ Allt verkar okej</button><button class="ghost" id="fraga-hint" type="button">Ledtråd</button></div>
+        <p class="question" id="fraga-q" hidden></p>
+        <div class="choices" id="fraga-choices"></div>
+        <p class="feedback" id="fraga-fb" aria-live="assertive"></p>
+        <button class="primary keep" id="fraga-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="fraga-result"></div>
+    </section>
+
+    <!-- Station 3: the meter -->
+    <section class="screen" id="koll" hidden>
+      <h2>Omtanke eller kontroll? <span class="count" id="koll-count"></span></h2>
+      <div class="intro" id="koll-intro" hidden></div>
+      <div class="play" id="koll-play">
+        <ol class="pips" id="koll-pips" aria-hidden="true"></ol>
+        <p class="task">Din partner skriver. Dra mätaren dit du tycker att meddelandet hör hemma och lås svaret.</p>
+        <div class="phone"><div class="phonehead"><span class="avatar" aria-hidden="true">♥</span><b id="koll-name">Partner</b></div>
+          <p class="msg" id="koll-msg"></p></div>
+        <div class="meter">
+          <input type="range" id="koll-range" min="0" max="2" step="1" value="1" aria-label="Mätare: omtanke, varningssignal eller kontroll" aria-valuetext="Varningssignal">
+          <div class="ticks" id="koll-ticks"></div>
+        </div>
+        <div class="acts"><button class="primary" id="koll-lock" type="button">Lås svaret</button><button class="ghost" id="koll-hint" type="button">Ledtråd</button>
+          <button class="primary keep" id="koll-next" type="button" hidden>Nästa</button></div>
+        <p class="feedback" id="koll-fb" aria-live="assertive"></p>
+      </div>
+      <div class="result" id="koll-result"></div>
+    </section>
+
+    <!-- Station 4: a spreading picture, then the law (app.js builds the statement cards) -->
+    <section class="screen sorter" id="bild" hidden>
+      <h2>Bilden och lagen <span class="count" id="bild-count"></span></h2>
+      <div class="sim" id="bild-sim" hidden>
+        <p class="task" id="sim-task">Elias skickar en bild till en enda person. Den personen skickar den vidare till tre andra, som gör likadant. <b>Gissa först:</b> hur många kan ha bilden efter fyra varv?</p>
+        <div class="choices" id="sim-guess"></div>
+        <div class="simbox">
+          <svg id="sim-svg" viewBox="-160 -160 320 320" role="img" aria-label="Ett nät av mobiler som har bilden"></svg>
+          <p class="simcount" id="sim-count" aria-live="polite"></p>
+        </div>
+        <div class="acts"><button class="primary" id="sim-send" type="button" disabled>Skicka vidare</button><button class="ghost" id="sim-undo" type="button" disabled>Ta tillbaka bilden</button>
+          <button class="primary keep" id="sim-go" type="button" hidden>Till lagkollen</button></div>
+        <p class="feedback" id="sim-fb" aria-live="assertive"></p>
+      </div>
+    </section>
+
+    <!-- Station 5: helps or not -->
+    <section class="screen" id="plan" hidden>
+      <h2>Gör en plan <span class="count" id="plan-count"></span></h2>
+      <div class="intro" id="plan-intro" hidden></div>
+      <div class="play" id="plan-play">
+        <ol class="pips" id="plan-pips" aria-hidden="true"></ol>
+        <p class="situation" id="plan-sit"></p>
+        <p class="task">Hjälper steget – eller inte? Välj för varje rad och tryck Kolla.</p>
+        <ul class="acts-list" id="plan-list"></ul>
+        <div class="acts"><button class="primary" id="plan-check" type="button" disabled>Kolla</button><button class="ghost" id="plan-hint" type="button">Ledtråd</button>
+          <button class="primary keep" id="plan-next" type="button" hidden>Nästa</button></div>
+        <p class="feedback" id="plan-fb" aria-live="assertive"></p>
+      </div>
+      <div class="result" id="plan-result"></div>
+    </section>
+
+    <!-- The quiz -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutquiz <span class="count" id="q-count"></span></h2>
+      <ol class="pips" id="q-pips" aria-hidden="true"></ol>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
